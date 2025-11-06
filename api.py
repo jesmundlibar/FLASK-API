@@ -32,6 +32,8 @@ class Users(Resource):
         users = UserModel.query.all()
         return users
     
+    #CREATE FUNCTION
+    
     @marshal_with(user_fields)
     def post(self):
         args = user_args.parse_args()
@@ -40,6 +42,8 @@ class Users(Resource):
         db.session.commit()
         users = UserModel.query.all()
         return users, 201
+    
+    #READ FUNCTION
 
 class User(Resource):
     @marshal_with(user_fields)
@@ -48,6 +52,8 @@ class User(Resource):
         if not user:
             abort(404, "Could not find user with that id")
         return user
+    
+    #UPDATE FUNCTION
     
     @marshal_with(user_fields)
     def patch(self, id):
@@ -59,6 +65,8 @@ class User(Resource):
         user.email = args ['email']
         db.session.commit()
         return user
+    
+    #DELETE FUNCTION
     
     @marshal_with(user_fields)
     def delete(self, id):
